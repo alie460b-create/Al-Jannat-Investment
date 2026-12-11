@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jannat Bank</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#0f5c4a">
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#16231e;--mute:#5f7169;--g:#0f5c4a;--gold:#b8892a;--red:#b3402f;--line:#dbe5e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Naskh Arabic','Geeza Pro','Segoe UI',Roboto,Tahoma,sans-serif;font-size:17px;line-height:1.8;padding-bottom:80px}
+header{background:var(--g);color:#fff;padding:12px 16px 10px;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header h1{margin:0;font-size:21px}
+header h1 small{font-size:14px;font-weight:400;opacity:.85}
+#lg{font:inherit;font-size:15px;background:#fff;color:var(--g);border:0;border-radius:20px;padding:2px 14px;font-weight:700}
+.mon{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mon button{background:#ffffff26;color:#fff;border:0;border-radius:8px;width:38px;height:38px;font-size:20px}
+.mon b{flex:1;text-align:center;font-size:19px}
+main{max-width:640px;margin:0 auto;padding:12px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.box small{color:var(--mute);display:block;line-height:1.5}
+.box b{font-size:22px}
+.box.big{grid-column:1/-1;background:var(--g);color:#fff;border:0}
+.box.big small{color:#cfe6dd}
+.sent b{color:var(--g)}.left b{color:var(--red)}.ex b{color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:12px;padding:12px}
+h2{font-size:18px;margin:0 0 8px}
+input{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;margin-bottom:8px;color:var(--ink)}
+.btn{font:inherit;background:var(--g);color:#fff;border:0;border-radius:10px;padding:8px 16px;width:100%}
+.btn.o{background:#fff;color:var(--g);border:1px solid var(--g)}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row .n{flex:1}.row .n small{color:var(--mute);display:block;line-height:1.4}
+.tg{font:inherit;border:2px solid var(--red);color:var(--red);background:#fff;border-radius:20px;padding:2px 14px;min-width:100px}
+.tg.on{background:var(--g);border-color:var(--g);color:#fff}
+.x{background:none;border:0;color:var(--red);font-size:20px;padding:4px 8px}
+.fl{display:flex;gap:6px;margin-bottom:6px}
+.fl button{flex:1;font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px}
+.fl button.a{background:var(--g);color:#fff;border-color:var(--g)}
+.empty{color:var(--mute);text-align:center;padding:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:6}
+nav button{flex:1;font:inherit;font-size:14px;background:none;border:0;padding:10px 0;color:var(--mute)}
+nav button.a{color:var(--g);font-weight:700;box-shadow:inset 0 3px 0 var(--g)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><h1>Jannat Bank <small id="sub"></small></h1><button id="lg" onclick="setLang()"></button></div>
+<div class="mon"><button id="bp" onclick="mv(-1)"></button><b id="ml"></b><button id="bn" onclick="mv(1)"></button></div></header>
+<main>
+<section id="t-home">
+ <div class="sum">
+  <div class="box big"><small data-i="bal"></small><b id="s-bal"></b></div>
+  <div class="box"><small data-i="inm"></small><b id="s-in"></b></div>
+  <div class="box sent"><small data-i="sentm"></small><b id="s-sent"></b></div>
+  <div class="box left"><small data-i="leftm"></small><b id="s-left"></b></div>
+  <div class="box ex"><small data-i="exm"></small><b id="s-ex"></b></div>
+ </div>
+ <div class="card"><h2 data-i="listm"></h2>
+  <div class="fl"><button data-f="all" class="a" data-i="fall"></button><button data-f="sent" data-i="fsent"></button><button data-f="left" data-i="fleft"></button></div>
+  <div id="plist"></div></div>
+</section>
+<section id="t-ppl" class="hide">
+ <div class="card"><h2 data-i="addp"></h2>
+  <input id="pn" data-ph="name"><input id="pa" type="number" inputmode="decimal" data-ph="mamt"><input id="pt" data-ph="note">
+  <button class="btn" onclick="addP()" data-i="addpb"></button></div>
+ <div class="card"><h2 data-i="allp"></h2><div id="pl2"></div></div>
+</section>
+<section id="t-in" class="hide">
+ <div class="card"><h2 data-i="addf"></h2>
+  <input id="fa" type="number" inputmode="decimal" data-ph="amt"><input id="fn" data-ph="from">
+  <button class="btn" onclick="addF()" data-i="addfb"></button></div>
+ <div class="card"><h2 data-i="fm"></h2><div id="fl"></div></div>
+</section>
+<section id="t-ex" class="hide">
+ <div class="card"><h2 data-i="adde"></h2>
+  <input id="en" data-ph="nameor"><input id="ea" type="number" inputmode="decimal" data-ph="amt"><input id="et" data-ph="note">
+  <button class="btn" onclick="addE()" data-i="addeb"></button></div>
+ <div class="card"><h2 data-i="em"></h2><div id="el"></div></div>
+</section>
+<section id="t-bk" class="hide">
+ <div class="card"><h2 data-i="tbk"></h2>
+  <p style="margin:0 0 8px;color:var(--mute)" data-i="bknote"></p>
+  <button class="btn" onclick="exp()" data-i="bkdl"></button><br><br>
+  <button class="btn o" onclick="document.getElementById('imp').click()" data-i="bkrs"></button>
+  <input type="file" id="imp" accept=".json" class="hide" onchange="imp(this)"></div>
+</section>
+</main>
+<nav id="nav">
+ <button data-t="home" class="a" data-i="tmon"></button><button data-t="ppl" data-i="tppl"></button><button data-t="in" data-i="tin"></button><button data-t="ex" data-i="tex"></button><button data-t="bk" data-i="tbk"></button>
+</nav>
+<script>
+const L={
+ur:{sub:'— زکوٰۃ حساب',lg:'English',tmon:'ماہانہ',tppl:'لوگ',tin:'جمع',tex:'اضافی',tbk:'بیک اپ',
+bal:'کل بچی ہوئی رقم (تمام جمع − بھیجی − اضافی)',inm:'اس ماہ جمع',sentm:'اس ماہ بھیج دیے',leftm:'اس ماہ رہ گئے',exm:'اس ماہ اضافی خرچ',
+listm:'اس ماہ کی فہرست',fall:'سب',fsent:'بھیج دیے',fleft:'رہ گئے',addp:'نیا شخص شامل کریں',name:'نام',mamt:'ماہانہ رقم',note:'نوٹ (اختیاری)',
+addpb:'شخص شامل کریں',allp:'تمام لوگ',addf:'رقم جمع کریں',amt:'رقم',from:'کس سے / نوٹ (اختیاری)',addfb:'جمع کریں',fm:'اس ماہ کی جمع رقم',
+adde:'اضافی شخص / خرچ لکھیں',nameor:'نام یا وجہ',addeb:'درج کریں',em:'اس ماہ کے اضافی خرچ',
+bknote:'ڈیٹا صرف اسی فون میں محفوظ ہے۔ کبھی کبھی بیک اپ فائل محفوظ کر لیں۔',bkdl:'بیک اپ فائل ڈاؤن لوڈ کریں',bkrs:'بیک اپ فائل سے بحال کریں',
+sentb:'بھیج دیا ✓',leftb:'رہ گیا',nonames:'کوئی نام نہیں',addfirst:'پہلے "لوگ" میں نام شامل کریں',nop:'ابھی کوئی شخص نہیں',nof:'اس ماہ کوئی رقم جمع نہیں',noe:'اس ماہ کوئی اضافی خرچ نہیں',
+needna:'نام اور رقم لکھیں',needa:'رقم لکھیں',delp:'اس شخص کو حذف کریں؟',del:'حذف کریں؟',newamt:'نئی ماہانہ رقم',nosave:'محفوظ نہیں ہو سکا',
+rest:'موجودہ ڈیٹا کی جگہ بیک اپ بحال کریں؟',badf:'فائل درست نہیں',
+mn:['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'],pv:'›',nx:'‹'},
+en:{sub:'— Zakat Ledger',lg:'اردو',tmon:'Monthly',tppl:'People',tin:'Funds In',tex:'Extra',tbk:'Backup',
+bal:'Total balance (all funds in − sent − extra)',inm:'Funds in this month',sentm:'Sent this month',leftm:'Pending this month',exm:'Extra spending this month',
+listm:"This month's list",fall:'All',fsent:'Sent',fleft:'Pending',addp:'Add new person',name:'Name',mamt:'Monthly amount',note:'Note (optional)',
+addpb:'Add person',allp:'All people',addf:'Add funds',amt:'Amount',from:'From / note (optional)',addfb:'Add',fm:"This month's funds in",
+adde:'Add extra person / expense',nameor:'Name or reason',addeb:'Save',em:"This month's extra spending",
+bknote:'Data is saved only on this phone. Save a backup file once in a while.',bkdl:'Download backup file',bkrs:'Restore from backup file',
+sentb:'Sent ✓',leftb:'Pending',nonames:'No names',addfirst:'First add names in "People"',nop:'No people yet',nof:'No funds added this month',noe:'No extra spending this month',
+needna:'Enter name and amount',needa:'Enter amount',delp:'Delete this person?',del:'Delete?',newamt:'New monthly amount',nosave:'Could not save',
+rest:'Replace current data with the backup?',badf:'Invalid file',
+mn:['January','February','March','April','May','June','July','August','September','October','November','December'],pv:'‹',nx:'›'}};
+let S={people:[],paid:{},funds:[],extras:[]},flt='all',lang='ur',d=new Date(),Y=d.getFullYear(),M=d.getMonth();
+try{const r=localStorage.getItem('zakat');if(r)S=Object.assign(S,JSON.parse(r));lang=localStorage.getItem('jb_lang')||'ur'}catch(e){}
+const $=i=>document.getElementById(i),t=k=>L[lang][k],key=()=>Y+'-'+String(M+1).padStart(2,'0');
+const sv=()=>{try{localStorage.setItem('zakat',JSON.stringify(S))}catch(e){alert(t('nosave'))}render()};
+const f=n=>Number(n||0).toLocaleString('en-US');
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const sumO=o=>Object.values(o||{}).reduce((a,b)=>a+b,0);
+function setLang(){lang=lang==='ur'?'en':'ur';try{localStorage.setItem('jb_lang',lang)}catch(e){}render()}
+function mv(n){M+=n;if(M>11){M=0;Y++}if(M<0){M=11;Y--}render()}
+function addP(){const n=$('pn').value.trim(),a=+$('pa').value;if(!n||!(a>0))return alert(t('needna'));S.people.push({id:uid(),name:n,amount:a,note:$('pt').value.trim()});$('pn').value=$('pa').value=$('pt').value='';sv()}
+function delP(id){if(confirm(t('delp'))){S.people=S.people.filter(p=>p.id!==id);sv()}}
+function editA(id){const p=S.people.find(x=>x.id===id),a=prompt(t('newamt'),p.amount);if(a&&+a>0){p.amount=+a;sv()}}
+function tog(id){const k=key();S.paid[k]=S.paid[k]||{};if(S.paid[k][id]!=null)delete S.paid[k][id];else S.paid[k][id]=S.people.find(p=>p.id===id).amount;sv()}
+function addF(){const a=+$('fa').value;if(!(a>0))return alert(t('needa'));S.funds.push({id:uid(),m:key(),a,n:$('fn').value.trim(),d:new Date().toLocaleDateString('en-GB')});$('fa').value=$('fn').value='';sv()}
+function addE(){const n=$('en').value.trim(),a=+$('ea').value;if(!n||!(a>0))return alert(t('needna'));S.extras.push({id:uid(),m:key(),n,a,t:$('et').value.trim(),d:new Date().toLocaleDateString('en-GB')});$('en').value=$('ea').value=$('et').value='';sv()}
+function del(k,id){if(confirm(t('del'))){S[k]=S[k].filter(x=>x.id!==id);sv()}}
+function exp(){const b=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='jannat-bank-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click()}
+function imp(el){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j.people)throw 0;if(confirm(t('rest'))){S=Object.assign({people:[],paid:{},funds:[],extras:[]},j);sv()}}catch(e){alert(t('badf'))}};r.readAsText(el.files[0])}
+function render(){
+ const h=document.documentElement;h.lang=lang;h.dir=lang==='ur'?'rtl':'ltr';
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+ $('sub').textContent=t('sub');$('lg').textContent=t('lg');$('bp').textContent=t('pv');$('bn').textContent=t('nx');
+ const k=key(),pd=S.paid[k]||{};$('ml').textContent=t('mn')[M]+' '+Y;
+ const inM=S.funds.filter(x=>x.m===k),exM=S.extras.filter(x=>x.m===k);
+ const sent=sumO(pd),left=S.people.filter(p=>pd[p.id]==null).reduce((a,p)=>a+p.amount,0);
+ const allIn=S.funds.reduce((a,x)=>a+x.a,0),allEx=S.extras.reduce((a,x)=>a+x.a,0),allSent=Object.values(S.paid).reduce((a,o)=>a+sumO(o),0);
+ $('s-bal').textContent=f(allIn-allSent-allEx);$('s-in').textContent=f(inM.reduce((a,x)=>a+x.a,0));
+ $('s-sent').textContent=f(sent);$('s-left').textContent=f(left);$('s-ex').textContent=f(exM.reduce((a,x)=>a+x.a,0));
+ let P=S.people.filter(p=>flt==='all'||(flt==='sent')===(pd[p.id]!=null));
+ $('plist').innerHTML=P.length?P.map(p=>{const on=pd[p.id]!=null;return `<div class="row"><div class="n">${esc(p.name)}<small>${f(p.amount)}${p.note?' — '+esc(p.note):''}</small></div><button class="tg ${on?'on':''}" onclick="tog('${p.id}')">${on?t('sentb'):t('leftb')}</button></div>`}).join(''):'<div class="empty">'+(S.people.length?t('nonames'):t('addfirst'))+'</div>';
+ $('pl2').innerHTML=S.people.length?S.people.map(p=>`<div class="row"><div class="n">${esc(p.name)}<small>${f(p.amount)}${p.note?' — '+esc(p.note):''}</small></div><button class="x" onclick="editA('${p.id}')">✎</button><button class="x" onclick="delP('${p.id}')">✕</button></div>`).join(''):'<div class="empty">'+t('nop')+'</div>';
+ $('fl').innerHTML=inM.length?inM.map(x=>`<div class="row"><div class="n">${f(x.a)}<small>${x.d}${x.n?' — '+esc(x.n):''}</small></div><button class="x" onclick="del('funds','${x.id}')">✕</button></div>`).join(''):'<div class="empty">'+t('nof')+'</div>';
+ $('el').innerHTML=exM.length?exM.map(x=>`<div class="row"><div class="n">${esc(x.n)} — ${f(x.a)}<small>${x.d}${x.t?' — '+esc(x.t):''}</small></div><button class="x" onclick="del('extras','${x.id}')">✕</button></div>`).join(''):'<div class="empty">'+t('noe')+'</div>';
+}
+$('nav').onclick=e=>{const v=e.target.dataset.t;if(!v)return;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('a',b===e.target));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hide',s.id!=='t-'+v))};
+document.querySelector('.fl').onclick=e=>{const v=e.target.dataset.f;if(!v)return;flt=v;document.querySelectorAll('.fl button').forEach(b=>b.classList.toggle('a',b===e.target));render()};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();
+</script>
+</body>
+</html>
